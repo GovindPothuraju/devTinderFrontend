@@ -7,6 +7,7 @@ import { useDispatch } from "react-redux";
 import { BASE_URL } from "../utils/constants";
 import { addUser } from "../utils/userSlice";
 import axios from "axios";
+import { useSelector } from "react-redux";
 
 const Body = () => {
   const [loading, setLoading] = useState(true);
@@ -14,26 +15,31 @@ const Body = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  const user = useSelector((store) => store.user);
   
 
-  useEffect(() => {
+   useEffect(() => {
+    if (user) {
+      setLoading(false);
+      return;
+    }
+
     const fetchUser = async () => {
       try {
         const res = await axios.get(
-          BASE_URL + "/profile/view",
+          `${BASE_URL}/profile/view`,
           { withCredentials: true }
         );
         dispatch(addUser(res.data));
       } catch (err) {
-        if (err.response?.status === 401) {
-          navigate("/login");
-        }
+        navigate("/login", { replace: true });
       } finally {
         setLoading(false);
       }
     };
+
     fetchUser();
-  }, []);
+  }, [user, dispatch, navigate]);
 
 
 
