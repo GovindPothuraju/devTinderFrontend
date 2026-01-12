@@ -1,19 +1,35 @@
-import { BrowserRouter,Routes,Route } from "react-router-dom";
-import Body from "./Body";
-import Login from "./Login";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Provider } from "react-redux";
+import appStore from "./utils/appStrore";
+
+import Body from "./components/Body";
+import Login from "./components/Login";
+import Feed from "./components/Feed";
+import Profile from "./components/Profile";
+import Connections from "./components/Connections";
+import Requests from "./components/Requests";
 
 function App() {
   return (
-    <>
+    <Provider store={appStore}>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Body/>}>
-            <Route path="/login" element={<Login/>} ></Route>
-            
+
+          {/* Public Route */}
+          <Route path="/login" element={<Login />} />
+
+          {/* Protected Routes */}
+          <Route path="/" element={<Body />}>
+            <Route path="/" element={<Feed />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="connections" element ={<Connections/>}/>
+            <Route path="/requests" element={<Requests />} />
           </Route>
+
         </Routes>
       </BrowserRouter>
-    </>
-  )
+    </Provider>
+  );
 }
+
 export default App;
